@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马斯克业务文档中心</title>
+    <!-- 引入 Tailwind CSS 做快速样式 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 FontAwesome 图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 👇 引入 Markdown 解析库 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        .content-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        
+        /* 👇 美化 Markdown 渲染出来的内容 (仿 Tailwind Typography) */
+        .markdown-body h1 { font-size: 2em; font-weight: bold; margin-bottom: 0.5em; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.3em; }
+        .markdown-body h2 { font-size: 1.5em; font-weight: bold; margin-top: 1.5em; margin-bottom: 0.5em; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.3em; }
+        .markdown-body h3 { font-size: 1.25em; font-weight: bold; margin-top: 1.2em; margin-bottom: 0.5em; }
+        .markdown-body p { margin-bottom: 1em; line-height: 1.7; color: #374151; }
+        .markdown-body ul { list-style-type: disc; padding-left: 1.5em; margin-bottom: 1em; }
+        .markdown-body ol { list-style-type: decimal; padding-left: 1.5em; margin-bottom: 1em; }
+        .markdown-body li { margin-bottom: 0.3em; }
+        .markdown-body table { width: 100%; border-collapse: collapse; margin-bottom: 1em; }
+        .markdown-body th, .markdown-body td { border: 1px solid #e5e7eb; padding: 0.5em 1em; text-align: left; }
+        .markdown-body th { background-color: #f9fafb; font-weight: bold; }
+        .markdown-body blockquote { border-left: 4px solid #3b82f6; padding-left: 1em; color: #6b7280; margin-bottom: 1em; background: #eff6ff; padding: 1em; border-radius: 0 0.5rem 0.5rem 0; }
+        .markdown-body img { max-width: 100%; border-radius: 0.5rem; margin-top: 1em; margin-bottom: 1em; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 h-screen flex flex-col overflow-hidden">
+
+    <!-- 顶部导航 -->
+    <header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-8 shadow-sm flex-shrink-0 z-50">
+        <div class="flex items-center cursor-pointer" onclick="showHome()">
+            <i class="fa-solid fa-rocket text-blue-600 text-2xl mr-3"></i>
+            <h1 class="text-xl font-bold tracking-wide">马斯克业务文档中心</h1>
+            <span class="ml-4 px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full font-medium">V1.1 Markdown版</span>
+        </div>
+        <div class="text-sm text-gray-500">
+            <i class="fa-regular fa-clock mr-1"></i> 支持 Markdown 渲染
+        </div>
+    </header>
+
+    <!-- 主体区域 -->
+    <div class="flex-1 flex overflow-hidden">
+        
+        <!-- 左侧目录树 (固定) -->
+        <aside class="w-64 bg-white border-r border-gray-200 overflow-y-auto hidden md:block z-40">
+            <div class="p-6">
+                <h2 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">首页模块</h2>
+                <ul class="space-y-1 mb-6">
+                    <li><a href="javascript:void(0)" onclick="showHome()" class="block py-2 px-3 text-sm text-gray-600 hover:bg-gray-50 rounded-lg"><i class="fa-solid fa-house w-5"></i>返回首页</a></li>
+                </ul>
+
+                <h2 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Markdown 文档库</h2>
+                <ul class="space-y-1">
+                    <!-- 👇 这里绑定你的 Markdown 文件 -->
+                    <li><a href="javascript:void(0)" onclick="loadMarkdown('./docs/马斯克订单核对流程v2.md', '工艺标准01')" class="block py-2 px-3 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors"><i class="fa-regular fa-file-lines w-5"></i>马斯克订单核对流程v2</a></li>
+                    <li><a href="javascript:void(0)" onclick="loadMarkdown('./docs/拆单规范.md', '拆单规范')" class="block py-2 px-3 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors"><i class="fa-regular fa-file-lines w-5"></i>拆单规范</a></li>
+                    <li><a href="javascript:void(0)" onclick="loadMarkdown('./docs/特殊材料说明.md', '特殊材料说明')" class="block py-2 px-3 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors"><i class="fa-regular fa-file-lines w-5"></i>特殊材料说明</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- 右侧内容区 -->
+        <main class="flex-1 overflow-y-auto p-8 relative">
+            
+            <!-- ==================== 视图1：首页内容 ==================== -->
+            <div id="home-view">
+                <!-- 模块1：业务流程 (对应图1) -->
+                <section id="flow" class="mb-12">
+                    <div class="flex items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">业务流程与节点规范</h2>
+                        <span class="ml-3 text-sm text-gray-500 bg-gray-200 px-2 py-1 rounded">共 14 个节点</span>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-gray-50 text-gray-600 border-b">
+                                <tr>
+                                    <th class="px-4 py-3 font-semibold">序号</th>
+                                    <th class="px-4 py-3 font-semibold">节点</th>
+                                    <th class="px-4 py-3 font-semibold">职能类型</th>
+                                    <th class="px-4 py-3 font-semibold">可执行人</th>
+                                    <th class="px-4 py-3 font-semibold">需交付描述</th>
+                                    <th class="px-4 py-3 font-semibold">相关文件标准</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3">1</td>
+                                    <td class="px-4 py-3 font-medium text-gray-800">项目评估</td>
+                                    <td class="px-4 py-3">订单项目</td>
+                                    <td class="px-4 py-3 text-gray-500">ALL</td>
+                                    <td class="px-4 py-3 text-gray-500">项目评估表 (模板) 等</td>
+                                    <td class="px-4 py-3"><a href="./files/项目评估表.xlsx" class="text-blue-600 hover:underline">下载模板</a></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 bg-blue-50/30">
+                                    <td class="px-4 py-3">2</td>
+                                    <td class="px-4 py-3 font-medium text-gray-800">项目排查突破</td>
+                                    <td class="px-4 py-3">项目支持</td>
+                                    <td class="px-4 py-3 text-gray-500">-- (潮鑫、国顺等)</td>
+                                    <td class="px-4 py-3 text-gray-500">特殊工艺、特殊材料排查</td>
+                                    <td class="px-4 py-3 text-gray-400">检查标准</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3">3</td>
+                                    <td class="px-4 py-3 font-medium text-gray-800">报价</td>
+                                    <td class="px-4 py-3">订单项目</td>
+                                    <td class="px-4 py-3 text-gray-500">ALL</td>
+                                    <td class="px-4 py-3 text-gray-500">深化报价表</td>
+                                    <td class="px-4 py-3"><a href="./files/深化报价表.xlsx" class="text-blue-600 hover:underline">下载表格</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 模块2：工具与文件清单 -->
+                <section id="tools" class="mb-12">
+                    <div class="flex items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">工具手册与资料库</h2>
+                        <span class="ml-3 text-sm text-gray-500 bg-green-100 text-green-700 px-2 py-1 rounded">重点网页化区域</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- 卡片1 -->
+                        <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm content-card transition-all duration-200">
+                            <div class="flex items-start justify-between">
+                                <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-4">
+                                    <i class="fa-solid fa-book"></i>
+                                </div>
+                                <span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded">负责人: 秋月</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">马斯克订单手册 (SOP)</h3>
+                            <p class="text-sm text-gray-500 mb-6 h-10">包含项目从立项到交付的完整标准操作流程。</p>
+                            <div class="flex space-x-3">
+                                <a href="./files/订单手册SOP.pdf" target="_blank" class="flex-1 text-center bg-blue-600 text-white py-2 rounded-lg text-sm hover:bg-blue-700 transition">在线预览</a>
+                                <a href="./files/订单手册SOP.pdf" download class="flex-1 text-center border border-gray-300 text-gray-700 py-2 rounded-lg text-sm hover:bg-gray-50 transition">下载</a>
+                            </div>
+                        </div>
+                        
+                        <!-- 卡片2：点击可以触发Markdown查看 -->
+                        <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm content-card transition-all duration-200">
+                            <div class="flex items-start justify-between">
+                                <div class="w-10 h-10 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center text-xl mb-4">
+                                    <i class="fa-solid fa-ruler-combined"></i>
+                                </div>
+                                <span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded">Markdown 格式</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">工艺标准01</h3>
+                            <p class="text-sm text-gray-500 mb-6 h-10">点击直接阅读渲染好的网页版工艺标准</p>
+                            <div class="flex space-x-3">
+                                <button onclick="loadMarkdown('./docs/工艺标准01.md', '工艺标准01')" class="w-full text-center bg-orange-500 text-white py-2 rounded-lg text-sm hover:bg-orange-600 transition">阅读文档</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ==================== 视图2：Markdown 阅读器 ==================== -->
+            <div id="reader-view" class="hidden absolute inset-0 bg-white p-8 overflow-y-auto">
+                <div class="max-w-4xl mx-auto">
+                    <!-- 顶部控制栏 -->
+                    <div class="flex justify-between items-center mb-8 border-b pb-4">
+                        <button onclick="showHome()" class="text-gray-500 hover:text-blue-600 transition flex items-center">
+                            <i class="fa-solid fa-arrow-left mr-2"></i> 返回首页
+                        </button>
+                        <span id="current-doc-title" class="font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded">文档标题</span>
+                    </div>
+                    
+                    <!-- Markdown 渲染出来的内容会放在这里 -->
+                    <div id="markdown-content" class="markdown-body">
+                        <div class="text-center py-20 text-gray-400">
+                            <i class="fa-solid fa-spinner fa-spin text-3xl mb-3"></i>
+                            <p>正在加载文档...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JS 交互逻辑 -->
+    <script>
+        const homeView = document.getElementById('home-view');
+        const readerView = document.getElementById('reader-view');
+        const markdownContent = document.getElementById('markdown-content');
+        const docTitle = document.getElementById('current-doc-title');
+
+        // 显示首页
+        function showHome() {
+            homeView.classList.remove('hidden');
+            readerView.classList.add('hidden');
+            // 滚动条回到顶部
+            readerView.scrollTop = 0; 
+        }
+
+        // 加载并渲染 Markdown 的核心函数
+        async function loadMarkdown(filePath, title) {
+            // 1. 切换视图
+            homeView.classList.add('hidden');
+            readerView.classList.remove('hidden');
+            docTitle.innerText = title;
+            
+            // 显示加载动画
+            markdownContent.innerHTML = '<div class="text-center py-20 text-gray-400"><i class="fa-solid fa-spinner fa-spin text-3xl mb-3"></i><p>正在加载文档...</p></div>';
+
+            try {
+                // 2. 通过网络请求读取本地的 .md 文件
+                const response = await fetch(filePath);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const markdownText = await response.text();
+                
+                // 3. 使用 marked.js 将 Markdown 文本转换为 HTML
+                const htmlContent = marked.parse(markdownText);
+                
+                // 4. 将生成的 HTML 塞进页面中
+                markdownContent.innerHTML = htmlContent;
+
+            } catch (error) {
+                console.error('加载 Markdown 失败:', error);
+                // 给出友好的错误提示（特别提示本地文件跨域问题）
+                markdownContent.innerHTML = `
+                    <div class="bg-red-50 border-l-4 border-red-500 p-6 text-red-700 rounded-lg mt-10">
+                        <h3 class="font-bold text-lg mb-2"><i class="fa-solid fa-triangle-exclamation mr-2"></i>无法读取本地文档</h3>
+                        <p class="mb-2">原因可能是：</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>你直接双击打开了 HTML 文件（浏览器安全限制禁止读取本地文件）。</li>
+                            <li>文件路径不对，或该文件在 docs 文件夹中不存在。</li>
+                        </ul>
+                        <p class="mt-4 font-bold text-sm">💡 解决办法：请使用 VS Code 的 Live Server 插件运行，或把项目上传到服务器/GitHub Pages。</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
