@@ -30,6 +30,11 @@
         .markdown-body th { background-color: #f9fafb; font-weight: bold; }
         .markdown-body blockquote { border-left: 4px solid #3b82f6; padding-left: 1em; color: #6b7280; margin-bottom: 1em; background: #eff6ff; padding: 1em; border-radius: 0 0.5rem 0.5rem 0; }
         .markdown-body img { max-width: 100%; border-radius: 0.5rem; margin-top: 1em; margin-bottom: 1em; }
+
+        /* 表头固定（可选，如果表格太长可以取消注释） */
+        /*
+        .table-fixed-head thead { position: sticky; top: 0; z-index: 10; }
+        */
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 h-screen flex flex-col overflow-hidden">
@@ -60,8 +65,8 @@
                 <h2 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Markdown 文档库</h2>
                 <ul class="space-y-1">
                     <!-- 👇 这里绑定你的 Markdown 文件 -->
-                    <li><a href="javascript:void(0)" onclick="loadMarkdown('./docs/马斯克订单核对流程v2.md', '工艺标准01')" class="block py-2 px-3 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors"><i class="fa-regular fa-file-lines w-5"></i>马斯克订单核对流程v2</a></li>
-                    <li><a href="javascript:void(0)" onclick="loadMarkdown('./docs/拆单规范.md', '拆单规范')" class="block py-2 px-3 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors"><i class="fa-regular fa-file-lines w-5"></i>拆单规范</a></li>
+                    <li><a href="javascript:void(0)" onclick="loadMarkdown('./docs/马斯克订单核对流程v2.md', '马斯克订单核对流程v2')" class="block py-2 px-3 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors"><i class="fa-regular fa-file-lines w-5"></i>马斯克订单核对流程v2</a></li>
+                    <li><a href="javascript:void(0)" onclick="loadMarkdown('./docs/马斯克代工拆单标准-持续更新11-19.md', '拆单规范')" class="block py-2 px-3 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors"><i class="fa-regular fa-file-lines w-5"></i>拆单规范</a></li>
                     <li><a href="javascript:void(0)" onclick="loadMarkdown('./docs/特殊材料说明.md', '特殊材料说明')" class="block py-2 px-3 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors"><i class="fa-regular fa-file-lines w-5"></i>特殊材料说明</a></li>
                 </ul>
             </div>
@@ -78,49 +83,198 @@
                         <h2 class="text-2xl font-bold text-gray-800">业务流程与节点规范</h2>
                         <span class="ml-3 text-sm text-gray-500 bg-gray-200 px-2 py-1 rounded">共 14 个节点</span>
                     </div>
+                    
+                    <!-- 表格区 -->
                     <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-x-auto">
-                        <table class="w-full text-sm text-left">
+                        <table class="w-full text-sm text-left min-w-[1200px]">
                             <thead class="bg-gray-50 text-gray-600 border-b">
                                 <tr>
-                                    <th class="px-4 py-3 font-semibold">序号</th>
-                                    <th class="px-4 py-3 font-semibold">节点</th>
-                                    <th class="px-4 py-3 font-semibold">职能类型</th>
-                                    <th class="px-4 py-3 font-semibold">可执行人</th>
-                                    <th class="px-4 py-3 font-semibold">需交付描述</th>
-                                    <th class="px-4 py-3 font-semibold">相关文件标准</th>
+                                    <th class="px-3 py-3 font-semibold w-12 text-center">序号</th>
+                                    <th class="px-3 py-3 font-semibold">节点</th>
+                                    <th class="px-3 py-3 font-semibold w-20">关联业务</th>
+                                    <th class="px-3 py-3 font-semibold w-20">职能类型</th>
+                                    <th class="px-3 py-3 font-semibold">可执行人</th>
+                                    <th class="px-3 py-3 font-semibold">节点内容交付描述</th>
+                                    <th class="px-3 py-3 font-semibold">关联流程</th>
+                                    <th class="px-3 py-3 font-semibold">相关文件标准</th>
+                                    <th class="px-3 py-3 font-semibold">需要完善点</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-gray-100">
+                                <!-- 第1行 -->
                                 <tr class="hover:bg-gray-50">
-                                    <td class="px-4 py-3">1</td>
-                                    <td class="px-4 py-3 font-medium text-gray-800">项目评估</td>
-                                    <td class="px-4 py-3">订单项目</td>
-                                    <td class="px-4 py-3 text-gray-500">ALL</td>
-                                    <td class="px-4 py-3 text-gray-500">项目评估表 (模板) 等</td>
-                                    <td class="px-4 py-3"><a href="./files/项目评估表.xlsx" class="text-blue-600 hover:underline">下载模板</a></td>
+                                    <td class="px-3 py-3 text-center text-gray-500">1</td>
+                                    <td class="px-3 py-3 font-medium text-gray-800">项目评估</td>
+                                    <td class="px-3 py-3 text-gray-500">musk</td>
+                                    <td class="px-3 py-3 text-gray-500">订单项目</td>
+                                    <td class="px-3 py-3 text-gray-500">ALL</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500">订单处理SOP<br>项目评估阶段</td>
+                                    <td class="px-3 py-3 text-gray-500">项目评估表（模板）<br>正面参考案例<br>关键点及负面案例</td>
                                 </tr>
-                                <tr class="hover:bg-gray-50 bg-blue-50/30">
-                                    <td class="px-4 py-3">2</td>
-                                    <td class="px-4 py-3 font-medium text-gray-800">项目排查突破</td>
-                                    <td class="px-4 py-3">项目支持</td>
-                                    <td class="px-4 py-3 text-gray-500">-- (潮鑫、国顺等)</td>
-                                    <td class="px-4 py-3 text-gray-500">特殊工艺、特殊材料排查</td>
-                                    <td class="px-4 py-3 text-gray-400">检查标准</td>
-                                </tr>
+                                <!-- 第2行 -->
                                 <tr class="hover:bg-gray-50">
-                                    <td class="px-4 py-3">3</td>
-                                    <td class="px-4 py-3 font-medium text-gray-800">报价</td>
-                                    <td class="px-4 py-3">订单项目</td>
-                                    <td class="px-4 py-3 text-gray-500">ALL</td>
-                                    <td class="px-4 py-3 text-gray-500">深化报价表</td>
-                                    <td class="px-4 py-3"><a href="./files/深化报价表.xlsx" class="text-blue-600 hover:underline">下载表格</a></td>
+                                    <td class="px-3 py-3 text-center text-gray-500">2</td>
+                                    <td class="px-3 py-3 font-medium text-gray-800">项目排查突破</td>
+                                    <td class="px-3 py-3 text-gray-500">musk</td>
+                                    <td class="px-3 py-3 text-gray-500">项目支持</td>
+                                    <td class="px-3 py-3 text-gray-500">--（潮鑫、国顺）<br>（子彪、祖腾）</td>
+                                    <td class="px-3 py-3 text-gray-500">特殊工艺、特殊材料排查<br>突破型问题解决</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500">订单处理SOP<br>项目评估阶段</td>
+                                    <td class="px-3 py-3 text-gray-500 bg-green-50">检查标准</td>
+                                </tr>
+                                <!-- 第3行 -->
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-3 py-3 text-center text-gray-500">3</td>
+                                    <td class="px-3 py-3 font-medium text-gray-800">报价</td>
+                                    <td class="px-3 py-3 text-gray-500">musk</td>
+                                    <td class="px-3 py-3 text-gray-500">订单项目</td>
+                                    <td class="px-3 py-3 text-gray-500">ALL</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500 bg-green-50">Musk订单处理流程<br>物料流程</td>
+                                    <td class="px-3 py-3 text-gray-500">订单处理SOP<br>项目报价阶段</td>
+                                    <td class="px-3 py-3 text-gray-500 bg-green-50">深化报价表（模板）</td>
+                                </tr>
+                                <!-- 第4行 -->
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-3 py-3 text-center text-gray-500">4</td>
+                                    <td class="px-3 py-3 font-medium text-gray-800">交付文件</td>
+                                    <td class="px-3 py-3 text-gray-500">musk</td>
+                                    <td class="px-3 py-3 text-gray-500">订单项目</td>
+                                    <td class="px-3 py-3 text-gray-500">ALL</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500 bg-green-50">Musk订单处理流程<br>Musk订单备料流程</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500 bg-green-50">深化备料表（模板）<br>工艺拆单资料（模板）<br>铝框门外协清单（模板）<br>台面图纸（模板）<br>圆弧柱图纸（模板）<br>实木类外协清单（模板）<br>门型做法及材料清单</td>
+                                </tr>
+                                <!-- 第5行 -->
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-3 py-3 text-center text-gray-500">5</td>
+                                    <td class="px-3 py-3 font-medium text-gray-800">模型检查</td>
+                                    <td class="px-3 py-3 text-gray-500">musk</td>
+                                    <td class="px-3 py-3 text-gray-500">订单项目</td>
+                                    <td class="px-3 py-3 text-gray-500">ALL</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500 bg-green-50">模型检查标准<br>工艺拆单标准</td>
+                                </tr>
+                                <!-- 第6行 -->
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-3 py-3 text-center text-gray-500">6</td>
+                                    <td class="px-3 py-3 font-medium text-gray-800">特殊工艺跟进</td>
+                                    <td class="px-3 py-3 text-gray-500">musk</td>
+                                    <td class="px-3 py-3 text-gray-500">订单项目</td>
+                                    <td class="px-3 py-3 text-gray-500">ALL</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500 bg-green-50">特殊工艺清单</td>
+                                </tr>
+                                <!-- 第7行 -->
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-3 py-3 text-center text-gray-500">7</td>
+                                    <td class="px-3 py-3 font-medium text-gray-800">前置审核</td>
+                                    <td class="px-3 py-3 text-gray-500">musk</td>
+                                    <td class="px-3 py-3 text-gray-500">项目支持</td>
+                                    <td class="px-3 py-3 text-gray-500">--（潮鑫、国顺）<br>--（子彪、祖腾）</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                </tr>
+                                <!-- 第8行 -->
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-3 py-3 text-center text-gray-500">8</td>
+                                    <td class="px-3 py-3 font-medium text-gray-800">特殊工艺评估</td>
+                                    <td class="px-3 py-3 text-gray-500">musk</td>
+                                    <td class="px-3 py-3 text-gray-500">项目支持</td>
+                                    <td class="px-3 py-3 text-gray-500">FE</td>
+                                    <td class="px-3 py-3 text-gray-500">确定可可行</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                </tr>
+                                <!-- 第9行 -->
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-3 py-3 text-center text-gray-500">9</td>
+                                    <td class="px-3 py-3 font-medium text-gray-800">特殊材料导入</td>
+                                    <td class="px-3 py-3 text-gray-500">musk</td>
+                                    <td class="px-3 py-3 text-gray-500">项目支持</td>
+                                    <td class="px-3 py-3 text-gray-500">秋月<br>坡</td>
+                                    <td class="px-3 py-3 text-gray-500">确定可供、确定资料、确定价格、确定货期、有效性保障</td>
+                                    <td class="px-3 py-3 text-gray-500 bg-green-50">物料流程</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500 bg-green-50">特殊物料报价手册</td>
+                                </tr>
+                                <!-- 第10行 -->
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-3 py-3 text-center text-gray-500">10</td>
+                                    <td class="px-3 py-3 font-medium text-gray-800">后置检查</td>
+                                    <td class="px-3 py-3 text-gray-500">musk</td>
+                                    <td class="px-3 py-3 text-gray-500">项目支持</td>
+                                    <td class="px-3 py-3 text-gray-500">--（潮鑫、国顺）<br>--（子彪、祖腾）</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                </tr>
+                                <!-- 第11行 -->
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-3 py-3 text-center text-gray-500">11</td>
+                                    <td class="px-3 py-3 font-medium text-gray-800">业务对接</td>
+                                    <td class="px-3 py-3 text-gray-500">musk</td>
+                                    <td class="px-3 py-3 text-gray-500">项目支持</td>
+                                    <td class="px-3 py-3 text-gray-500">秋月<br>坡<br>FE</td>
+                                    <td class="px-3 py-3 text-gray-500">外部对接<br>内部对接<br>进度同步</td>
+                                    <td class="px-3 py-3 text-gray-500 bg-green-50">Musk订单处理流程<br>Musk订单备料流程</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                </tr>
+                                <!-- 第12行 -->
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-3 py-3 text-center text-gray-500">12</td>
+                                    <td class="px-3 py-3 font-medium text-gray-800">全盘清查</td>
+                                    <td class="px-3 py-3 text-gray-500">musk</td>
+                                    <td class="px-3 py-3 text-gray-500">项目支持</td>
+                                    <td class="px-3 py-3 text-gray-500">--（潮鑫、国顺）<br>--（子彪、祖腾）</td>
+                                    <td class="px-3 py-3 text-gray-500">前置审核<br>后置检查</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                </tr>
+                                <!-- 第13行 -->
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-3 py-3 text-center text-gray-500">13</td>
+                                    <td class="px-3 py-3 font-medium text-gray-800">价格审核</td>
+                                    <td class="px-3 py-3 text-gray-500">musk</td>
+                                    <td class="px-3 py-3 text-gray-500">项目支持</td>
+                                    <td class="px-3 py-3 text-gray-500">秋月<br>FE</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500 bg-green-50">价格审核流程</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500 bg-green-50">价格报价手册</td>
+                                </tr>
+                                <!-- 第14行 -->
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-3 py-3 text-center text-gray-500">14</td>
+                                    <td class="px-3 py-3 font-medium text-gray-800">生产交付</td>
+                                    <td class="px-3 py-3 text-gray-500">musk</td>
+                                    <td class="px-3 py-3 text-gray-500">项目支持</td>
+                                    <td class="px-3 py-3 text-gray-500">雄哥<br>--（潮鑫）</td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
+                                    <td class="px-3 py-3 text-gray-500"></td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </section>
 
-                <!-- 模块2：工具与文件清单 -->
+                <!-- 模块2：工具与文件清单 (保持你原来的代码不动) -->
                 <section id="tools" class="mb-12">
                     <div class="flex items-center mb-6">
                         <h2 class="text-2xl font-bold text-gray-800">工具手册与资料库</h2>
@@ -134,7 +288,7 @@
                                 <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-4">
                                     <i class="fa-solid fa-book"></i>
                                 </div>
-                                <span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded">负责人: 秋月</span>
+                                <span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded"></span>
                             </div>
                             <h3 class="text-lg font-bold text-gray-800 mb-2">马斯克订单手册 (SOP)</h3>
                             <p class="text-sm text-gray-500 mb-6 h-10">包含项目从立项到交付的完整标准操作流程。</p>
@@ -143,8 +297,22 @@
                                 <a href="./files/订单手册SOP.pdf" download class="flex-1 text-center border border-gray-300 text-gray-700 py-2 rounded-lg text-sm hover:bg-gray-50 transition">下载</a>
                             </div>
                         </div>
-                        
-                        <!-- 卡片2：点击可以触发Markdown查看 -->
+                        <!-- 卡片2：悍高产品资料 -->
+                        <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm content-card transition-all duration-200">
+                            <div class="flex items-start justify-between">
+                                <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-4">
+                                    <i class="fa-solid fa-book"></i>
+                                </div>
+                                <span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded"></span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">Blum产品手册</h3>
+                            <p class="text-sm text-gray-500 mb-6 h-10">24~25年百隆产品手册</p>
+                            <div class="flex space-x-3">
+                                <a href="Blum产品手册24~25年.pdf" target="_blank" class="flex-1 text-center bg-blue-600 text-white py-2 rounded-lg text-sm hover:bg-blue-700 transition">在线预览</a>
+                                <a href="Blum产品手册24~25年.pdf" download class="flex-1 text-center border border-gray-300 text-gray-700 py-2 rounded-lg text-sm hover:bg-gray-50 transition">下载</a>
+                            </div>
+                        </div>
+                        <!-- 卡片3：点击可以触发Markdown查看 -->
                         <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm content-card transition-all duration-200">
                             <div class="flex items-start justify-between">
                                 <div class="w-10 h-10 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center text-xl mb-4">
@@ -232,11 +400,12 @@
                 // 给出友好的错误提示（特别提示本地文件跨域问题）
                 markdownContent.innerHTML = `
                     <div class="bg-red-50 border-l-4 border-red-500 p-6 text-red-700 rounded-lg mt-10">
-                        <h3 class="font-bold text-lg mb-2"><i class="fa-solid fa-triangle-exclamation mr-2"></i>无法读取本地文档</h3>
+                        <h3 class="font-bold text-lg mb-2"><i class="fa-solid fa-triangle-exclamation mr-2"></i>无法读取文档</h3>
                         <p class="mb-2">原因可能是：</p>
                         <ul class="list-disc pl-5 space-y-1">
                             <li>你直接双击打开了 HTML 文件（浏览器安全限制禁止读取本地文件）。</li>
                             <li>文件路径不对，或该文件在 docs 文件夹中不存在。</li>
+                            <li>注意：GitHub Pages 严格区分文件名大小写，请检查文件名是否完全一致。</li>
                         </ul>
                         <p class="mt-4 font-bold text-sm">💡 解决办法：请使用 VS Code 的 Live Server 插件运行，或把项目上传到服务器/GitHub Pages。</p>
                     </div>
