@@ -30,11 +30,6 @@
         .markdown-body th { background-color: #f9fafb; font-weight: bold; }
         .markdown-body blockquote { border-left: 4px solid #3b82f6; padding-left: 1em; color: #6b7280; margin-bottom: 1em; background: #eff6ff; padding: 1em; border-radius: 0 0.5rem 0.5rem 0; }
         .markdown-body img { max-width: 100%; border-radius: 0.5rem; margin-top: 1em; margin-bottom: 1em; }
-
-        /* 表头固定（可选，如果表格太长可以取消注释） */
-        /*
-        .table-fixed-head thead { position: sticky; top: 0; z-index: 10; }
-        */
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 h-screen flex flex-col overflow-hidden">
@@ -274,7 +269,7 @@
                     </div>
                 </section>
 
-                <!-- 模块2：工具与文件清单 (保持你原来的代码不动) -->
+                <!-- 模块2：工具与文件清单 -->
                 <section id="tools" class="mb-12">
                     <div class="flex items-center mb-6">
                         <h2 class="text-2xl font-bold text-gray-800">工具手册与资料库</h2>
@@ -297,22 +292,7 @@
                                 <a href="./files/2026年悍高大客户产品介绍.pdf" download class="flex-1 text-center border border-gray-300 text-gray-700 py-2 rounded-lg text-sm hover:bg-gray-50 transition">下载</a>
                             </div>
                         </div>
-                        <!-- 卡片2：悍高产品资料 -->
-                        <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm content-card transition-all duration-200">
-                            <div class="flex items-start justify-between">
-                                <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-4">
-                                    <i class="fa-solid fa-book"></i>
-                                </div>
-                                <span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded"></span>
-                            </div>
-                            <h3 class="text-lg font-bold text-gray-800 mb-2">Blum产品手册</h3>
-                            <p class="text-sm text-gray-500 mb-6 h-10">24~25年百隆产品手册</p>
-                            <div class="flex space-x-3">
-                                <a href="Blum产品手册24~25年.pdf" target="_blank" class="flex-1 text-center bg-blue-600 text-white py-2 rounded-lg text-sm hover:bg-blue-700 transition">在线预览</a>
-                                <a href="Blum产品手册24~25年.pdf" download class="flex-1 text-center border border-gray-300 text-gray-700 py-2 rounded-lg text-sm hover:bg-gray-50 transition">下载</a>
-                            </div>
-                        </div>
-                        <!-- 卡片3：点击可以触发Markdown查看 -->
+                        <!-- 卡片2：点击可以触发Markdown查看 -->
                         <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm content-card transition-all duration-200">
                             <div class="flex items-start justify-between">
                                 <div class="w-10 h-10 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center text-xl mb-4">
@@ -390,14 +370,20 @@
                 const markdownText = await response.text();
                 
                 // 3. 使用 marked.js 将 Markdown 文本转换为 HTML
-                const htmlContent = marked.parse(markdownText);
+                let htmlContent = marked.parse(markdownText);
+                
+                // 🌟 关键修改点：修复图片路径
+                // 因为你的 md 文件在 docs 里，图片路径写的是 images/xxx.png
+                // 但网页的主入口在根目录，所以需要自动加上 docs/ 前缀
+                // 兼容 "images/" 和 "./images/" 的写法
+                htmlContent = htmlContent.replace(/src="\.?\/?images\//g, 'src="./docs/images/');
                 
                 // 4. 将生成的 HTML 塞进页面中
                 markdownContent.innerHTML = htmlContent;
 
             } catch (error) {
                 console.error('加载 Markdown 失败:', error);
-                // 给出友好的错误提示（特别提示本地文件跨域问题）
+                // 给出友好的错误提示
                 markdownContent.innerHTML = `
                     <div class="bg-red-50 border-l-4 border-red-500 p-6 text-red-700 rounded-lg mt-10">
                         <h3 class="font-bold text-lg mb-2"><i class="fa-solid fa-triangle-exclamation mr-2"></i>无法读取文档</h3>
